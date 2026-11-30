@@ -1,5 +1,5 @@
 -- =====================================================================
--- Panel NOC · migración v7 — diseño v2, fase 5: casos + traspasos (docs/DISENO_V2.md §10)
+-- Panel NOC · migración v7 — diseño v2, fase 5: casos + traspasos (docs/interno/DISENO_V2.md §10)
 --   Requiere 04, 05 y 06. Idempotente: se puede ejecutar más de una vez.
 --
 --   1. Áreas: catálogo fijo (mismo que AREAS_DE_CASO en src/domain/areas.ts). Un área fuera del

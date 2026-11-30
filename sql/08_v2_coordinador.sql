@@ -1,5 +1,5 @@
 -- =====================================================================
--- Panel NOC · migración v8 — diseño v2, fase 6: rol Coordinador (docs/DISENO_V2.md §10.3)
+-- Panel NOC · migración v8 — diseño v2, fase 6: rol Coordinador (docs/interno/DISENO_V2.md §10.3)
 --   Requiere 04–07. Idempotente: se puede ejecutar más de una vez.
 --
 --   1. Rol 'coordinador' (se otorga por SQL, sin tecnico_id) y es_coordinador().

@@ -23,6 +23,12 @@ describe('seguridad de lectura y casos sin traspaso (migración 16)', () => {
   /** Fin del turno de un técnico un día (texto ISO para comparar). */
   const fin = async (tecnico: string, fecha: string) =>
     (await uno<{ f: Date }>('select fin_de_turno($1, $2::date) f', [tecnico, fecha])).f;
+  /**
+   * Corre la vigilancia a media tarde de hoy (4 h antes de que termine el turno B de Luis): el turno A de Pedro de
+   * ayer ya terminó y el de Luis sigue en curso, sin importar la hora real a la que corran las pruebas.
+   */
+  const vigilarALaTarde = async () =>
+    db.query('select vigilar_cierres_de_turno($1)', [new Date((await fin(LUIS, D)).getTime() - 4 * 3_600_000).toISOString()]);
 
   /** Pasa el tramo vigente de un caso a otro día (como si se lo hubieran asignado ese día). */
   async function moverTramo(codigo: string, fecha: string): Promise<void> {
@@ -134,8 +140,8 @@ describe('seguridad de lectura y casos sin traspaso (migración 16)', () => {
   describe('vigilar_cierres_de_turno()', () => {
     it('crea una alerta por caso para coordinación, sin repetirla', async () => {
       await como(null);
-      await db.exec('select vigilar_cierres_de_turno()');
-      await db.exec('select vigilar_cierres_de_turno()');
+      await vigilarALaTarde();
+      await vigilarALaTarde();
       const alertas = (await db.query<{ detalle: string; tecnico_nombre: string; nivel: number | null }>(
         `select detalle, tecnico_nombre, nivel from alertas_coordinacion where tipo = 'turno_sin_traspaso' order by detalle`
       )).rows;
@@ -154,7 +160,7 @@ describe('seguridad de lectura y casos sin traspaso (migración 16)', () => {
       await como(U_DISPATCH, 'dispatch@noc.test');
       await db.query(`update casos set tecnico_actual_id = $1 where codigo = 'INC3'`, [LUIS]);
       await como(null);
-      await db.exec('select vigilar_cierres_de_turno()');
+      await vigilarALaTarde();
       expect(await uno(`select leida from alertas_coordinacion where tipo = 'turno_sin_traspaso' and detalle = 'INC3'`))
         .toEqual({ leida: true });
       expect(await uno(`select leida from alertas_coordinacion where tipo = 'turno_sin_traspaso' and detalle = 'INC1'`))
@@ -163,6 +169,8 @@ describe('seguridad de lectura y casos sin traspaso (migración 16)', () => {
 
     it('avisa al técnico 30 min antes del fin de su turno si tiene casos sin traspasar (una sola vez)', async () => {
       await como(null);
+      // Por si una vigilancia anterior coincidió con la hora real del aviso
+      await db.exec(`delete from notificaciones where tipo = 'cierre_pendiente'`);
       const f = await fin(LUIS, D);
       const a = (minutos: number) => new Date(f.getTime() + minutos * 60_000).toISOString();
       const avisos = () => n(`select count(*) n from notificaciones where tipo = 'cierre_pendiente' and tecnico_id = '${LUIS}'`);

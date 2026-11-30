@@ -1,5 +1,5 @@
 -- =====================================================================
--- 13 · v2 · Filtros y tipo de caso (fase 13 · docs/DISENO_V2.md §11.11)
+-- 13 · v2 · Filtros y tipo de caso (fase 13 · docs/interno/DISENO_V2.md §11.11)
 -- Requiere 04–12. Idempotente: se puede ejecutar más de una vez.
 --
 --  - tipo_de_caso(codigo) = domain/caseType.ts: '#SR…' o '#INC…' → FRESH · 'SCTASK…' → SCTASK (Tarea) ·

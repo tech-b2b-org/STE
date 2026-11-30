@@ -1,7 +1,7 @@
 # Respaldo en GitHub Pages (prueba de concepto): SOLO se lanza a mano desde Actions → "Publicar en GitHub Pages" →
 # Run workflow. Se elige la rama y el entorno: "development" (base DEV, insignia DESARROLLO) o "production" (base
 # PROD). Empuja el sitio a la rama "gh-pages": GitHub Pages tiene UN solo sitio por repositorio, así que cada
-# publicación reemplaza a la anterior. No toca Cloudflare. Pasos de una sola vez en docs/ENTORNOS_Y_DESPLIEGUE.md §8.
+# publicación reemplaza a la anterior. No toca Cloudflare. Pasos de una sola vez en docs/interno/ENTORNOS_Y_DESPLIEGUE.md §8.
 name: Publicar en GitHub Pages
 
 on:

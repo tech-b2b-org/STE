@@ -168,21 +168,33 @@ export function momentoCorto(iso: string): string {
   return `${dos(f.getDate())}/${dos(f.getMonth() + 1)} ${dos(f.getHours())}:${dos(f.getMinutes())}`;
 }
 
-/** Texto plano para pegar en un chat o correo: una línea por caso. */
+/** Sin tabuladores ni saltos de línea dentro de una celda: al pegar en Excel cada valor cae en su columna. */
+export const celdaDeTabla = (texto: string | null | undefined) => String(texto ?? '').replace(/[\t\r\n]+/g, ' ').trim();
+
+/** Columnas del copiado de Mi seguimiento (mismo orden que `resumenParaCopiar`). */
+export const COLUMNAS_PARA_COPIAR = ['Incidente', 'Empresa', 'Área', 'Estado', 'Etiqueta', 'Descripción', 'Últ. act.'] as const;
+
+/**
+ * Una fila separada por tabuladores, lista para pegar en Excel: cada dato cae en su columna. Las celdas vacías se
+ * conservan para que las columnas no se corran entre casos.
+ */
 export function resumenParaCopiar(caso: Incidente): string {
-  const partes = [
+  return [
     caso.codigo,
-    caso.estado ? ETIQUETA_ESTADO_CASO[caso.estado] : null,
-    caso.etiqueta ? `[${caso.etiqueta}]` : null,
     caso.cliente,
+    caso.area,
+    caso.estado ? ETIQUETA_ESTADO_CASO[caso.estado] : null,
+    caso.etiqueta,
     caso.descripcion ?? caso.nota,
-    caso.ultimaActualizacionEn ? `Últ. act.: ${momentoCorto(caso.ultimaActualizacionEn)}` : null
-  ];
-  return partes.filter((p): p is string => !!p && p.trim() !== '').join(' · ');
+    caso.ultimaActualizacionEn ? momentoCorto(caso.ultimaActualizacionEn) : null
+  ]
+    .map(celdaDeTabla)
+    .join('\t');
 }
 
+/** Encabezado + una fila por caso (tabuladores): se pega en Excel como tabla. */
 export function resumenDeVarios(casos: Incidente[]): string {
-  return casos.map(resumenParaCopiar).join('\n');
+  return [COLUMNAS_PARA_COPIAR.join('\t'), ...casos.map(resumenParaCopiar)].join('\n');
 }
 
 export const ETIQUETA_ORIGEN: Record<OrigenResponsable, string> = {

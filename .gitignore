@@ -24,3 +24,6 @@ Thumbs.db
 
 # Documentación interna (usuarios reales, correos, procedimientos de administración): solo local
 docs/interno/
+
+# Instrucciones locales de Claude Code (contexto interno): solo local
+CLAUDE.local.md

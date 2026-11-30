@@ -50,6 +50,32 @@ async function abrirTraspaso(datos = datosDeAna()) {
 }
 
 describe('traspaso de fin de turno', () => {
+  it('el buscador encuentra un caso por número o empresa y Esc lo vacía', async () => {
+    const app = await abrirTraspaso();
+    const visibles = () => app.qa('#handoverItems [data-caso-id]').map((el) => el.dataset.casoId);
+    const buscador = app.q<HTMLInputElement>('#handoverSearch');
+    const buscar = (texto: string) => {
+      buscador.value = texto;
+      buscador.dispatchEvent(new Event('input', { bubbles: true }));
+    };
+
+    buscar('acme');
+    expect(visibles()).toEqual(['c1']);
+    buscar('sctask');
+    expect(visibles()).toEqual(['c2']);
+    expect(app.q('#handoverSearchCount').textContent).toBe('1 caso');
+    buscar('zzz');
+    expect(visibles()).toEqual([]);
+    expect(app.q('#handoverItems').textContent).toContain('Ningún caso del traspaso coincide con «zzz».');
+    // Los problemas siguen considerando todo el traspaso
+    expect(app.problemas()).toContain('INC1: elige a quién se entrega.');
+
+    buscador.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    expect(buscador.value).toBe('');
+    expect(visibles()).toEqual(['c1', 'c2', 'c3']);
+    expect(app.q('#handoverSearchCount').textContent).toBe('');
+  });
+
   it('arma el borrador con mis casos precargados y solo ofrece receptores permitidos', async () => {
     const app = await abrirTraspaso();
 

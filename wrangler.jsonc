@@ -1,5 +1,5 @@
 // Cloudflare Workers con archivos estáticos (sin script): sirve dist/ tal cual. Lo publica GitHub Actions
-// (.github/workflows/publicar.yml) con wrangler. Detalle en docs/ENTORNOS_Y_DESPLIEGUE.md.
+// (.github/workflows/publicar.yml) con wrangler. Detalle en docs/interno/ENTORNOS_Y_DESPLIEGUE.md.
 //   · producción (rama main, base PROD):        wrangler deploy             → panel-noc
 //   · desarrollo (rama desarrollo, base DEV):   wrangler deploy --env dev   → panel-noc-dev
 // APAGADO (27/11/2026): "workers_dev": false quita la dirección *.workers.dev. Publicar con esto deja el worker sin

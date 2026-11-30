@@ -1,5 +1,5 @@
 # Producción: al llegar código a "main" se verifica, se compila contra la base PROD y se publica en Cloudflare
-# (worker "panel-noc"). Detalle en docs/ENTORNOS_Y_DESPLIEGUE.md.
+# (worker "panel-noc"). Detalle en docs/interno/ENTORNOS_Y_DESPLIEGUE.md.
 name: Desplegar a producción
 
 # APAGADO (27/11/2026): sin publicación automática al hacer push a "main"; solo a mano (Run workflow).

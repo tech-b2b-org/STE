@@ -394,3 +394,16 @@
   }
 }
 
+
+// Buscador de un caso concreto (INC o empresa) dentro del traspaso
+.handover-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.75rem 0 0.5rem;
+
+  .toolbar__search {
+    max-width: 26rem;
+  }
+}

@@ -6,7 +6,7 @@ roles dispatch / técnico, historial diario y bitácora de cambios por usuario.
 
 **Stack:** Astro · SCSS · Supabase (Auth, Postgres, RLS, Realtime, pg_cron) · Bun · TypeScript.
 
-Diseño de la v2 (roles, traspasos, notificaciones) y su avance: [`docs/DISENO_V2.md`](docs/DISENO_V2.md).
+El diseño detallado y los procedimientos de despliegue se mantienen fuera del repositorio (`docs/interno/`, solo local).
 
 ## Cómo funciona
 
@@ -37,8 +37,7 @@ Cada capa solo conoce a la que tiene debajo:
 ```
 sql/                Esquema, migraciones y datos de demostración (solo dev) de Supabase
 tests/              Pruebas: dominio, app con Supabase simulado y SQL
-.github/workflows/  Verificación (CI) y despliegue a GitHub Pages
-docs/               Entornos y despliegue
+.github/workflows/  Verificación (CI) y despliegue (manual)
 src/
 ├── pages/          index.astro (Tablero · Historial · Bitácora) y login.astro: solo ensamblan componentes
 ├── layouts/        Layout.astro: HTML base y estilos globales

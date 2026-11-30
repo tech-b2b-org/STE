@@ -42,7 +42,7 @@ describe('rendimiento (migración 19)', () => {
     await db.exec(`insert into casos (codigo, cliente, area, descripcion, tecnico_actual_id) values
       ('INC100', 'Banco Atlántida', 'CPE', 'Enlace caído en la sucursal', '${PEDRO}'),
       ('SCTASK200', 'Hospital Escuela', 'TX', 'Cambio de equipo 50%_listo', '${LUIS}'),
-      ('INC300', 'Tigo Money', 'CORE IP', 'Sin novedad', '${PEDRO}')`);
+      ('INC300', 'Billetera Delta', 'CORE IP', 'Sin novedad', '${PEDRO}')`);
     // INC100 pasa de Pedro a Luis: Pedro queda solo en el historial
     await db.exec(`update casos set tecnico_actual_id = '${LUIS}' where codigo = 'INC100'`);
     await como(null);

@@ -130,3 +130,44 @@
   font-size: 0.9rem;
   color: $color-texto-suave;
 }
+
+// Bitácora: selector de día y resumen de los movimientos clave
+.audit-day {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+
+  input {
+    flex: none;
+  }
+}
+
+.audit-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.audit-summary__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.65rem;
+  border: 1px solid $color-borde;
+  border-radius: $radio-pildora;
+  background-color: $color-superficie;
+  font-size: 0.78rem;
+  color: $color-texto-suave;
+
+  strong {
+    color: $color-texto;
+  }
+}

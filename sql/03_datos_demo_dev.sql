@@ -201,17 +201,17 @@ $$;
 -- ---------------------------------------------------------------------
 -- 4. Historial: casos cerrados de días anteriores (Buscar casos, Historial, "reabrir")
 -- ---------------------------------------------------------------------
-select pg_temp.caso('INC0097001', 'BANCO ATLANTIDA', 'CORE IP', 'Caída de enlace MPLS en agencia La Ceiba. Se cambió el puerto en el PE y quedó estable.',
+select pg_temp.caso('INC0097001', 'BANCO ALFA', 'CORE IP', 'Caída de enlace MPLS en agencia Norte. Se cambió el puerto en el PE y quedó estable.',
                     'cerrado', null, 'Carla Rivas', -3, pg_temp.en(-3, '07:40'), pg_temp.en(-3, '11:15'));
-select pg_temp.caso('SCTASK0197001', 'GRUPO JAREMAR', 'PLEX', 'Alta de 3 extensiones en la central virtual.',
+select pg_temp.caso('SCTASK0197001', 'GRUPO BETA', 'PLEX', 'Alta de 3 extensiones en la central virtual.',
                     'cerrado', null, 'Luis Mora', -3, pg_temp.en(-3, '15:20'), pg_temp.en(-3, '17:05'));
 select pg_temp.caso('#SR0397001', 'CLIENTE RESIDENCIAL', 'FRESH', 'Sin navegación tras cambio de módem. Se reaprovisionó la ONT.',
                     'cerrado', 'Seguimiento', 'Sofía Cruz', -3, pg_temp.en(-3, '23:10'), pg_temp.en(-3, '01:30'));
-select pg_temp.caso('INC0098001', 'FICOHSA', 'CPE', 'Router de sucursal reiniciándose. Se reemplazó la fuente.',
+select pg_temp.caso('INC0098001', 'FINANCIERA GAMMA', 'CPE', 'Router de sucursal reiniciándose. Se reemplazó la fuente.',
                     'cerrado', null, 'Ana Pérez', -2, pg_temp.en(-2, '08:10'), pg_temp.en(-2, '12:40'));
 
 -- INC0098002: reasignado por el dispatch de Marta a Pedro y cerrado al día siguiente (historial con 2 responsables).
-select pg_temp.caso('INC0098002', 'BILLETERA MOVIL', 'CORE PS', 'Lentitud en APN corporativo. Se depuró la tabla de sesiones en el PGW.',
+select pg_temp.caso('INC0098002', 'BILLETERA DELTA', 'CORE PS', 'Lentitud en APN corporativo. Se depuró la tabla de sesiones en el PGW.',
                     'en_curso', 'Escalar', 'Marta Ruiz', -2, pg_temp.en(-2, '14:30'), pg_temp.en(-2, '15:00'));
 select set_config('app.fecha_operativa', (public.fecha_operativa() - 2)::text, true);
 update public.casos set tecnico_actual_id = pg_temp.tec('Pedro Lagos') where codigo = 'INC0098002';
@@ -234,11 +234,11 @@ select set_config('app.origen', '', true);
 -- 5. Ayer: casos que siguen abiertos (por reasignar, traspasados)
 -- ---------------------------------------------------------------------
 -- Diana (A) y Raúl (B) trabajaron ayer, no cerraron turno y hoy descansan → "Por reasignar" (solo dispatch).
-select pg_temp.caso('INC0099004', 'HONDUTEL', 'TX', 'Alarma de potencia baja en radioenlace Tegucigalpa - Comayagua.',
+select pg_temp.caso('INC0099004', 'TELCO EPSILON', 'TX', 'Alarma de potencia baja en radioenlace Sitio A - Sitio B.',
                     'en_curso', 'Monitoreo', 'Diana Soto', -1, pg_temp.en(-1, '09:20'), pg_temp.en(-1, '13:10'));
-select pg_temp.caso('SCTASK0199002', 'BANCO DE OCCIDENTE', 'CORE IP', 'Configurar túnel IPsec con sitio alterno. Falta ventana del cliente.',
+select pg_temp.caso('SCTASK0199002', 'BANCO ZETA', 'CORE IP', 'Configurar túnel IPsec con sitio alterno. Falta ventana del cliente.',
                     'pausado', 'Pendiente cliente', 'Diana Soto', -1, pg_temp.en(-1, '10:05'), pg_temp.en(-1, '12:50'));
-select pg_temp.caso('INC0099005', 'CERVECERIA HONDUREÑA', 'CPE', null,
+select pg_temp.caso('INC0099005', 'CERVECERA ETA', 'CPE', null,
                     'en_curso', null, 'Raúl Vega', -1, pg_temp.en(-1, '17:45'), null);
 
 -- Recordatorio para hoy en un caso de Diana, que hoy no trabaja → aviso + alerta "recordatorio sin jornada".
@@ -246,11 +246,11 @@ update public.casos set recordatorio_fecha = public.fecha_operativa(), recordato
  where codigo = 'SCTASK0199002';
 
 -- Luis (B) cerró turno ayer: un caso a Tomás (C, mismo día), dos a Ana (A, hoy) con recordatorio y uno cerrado.
-select pg_temp.caso('INC0099001', 'BAC CREDOMATIC', 'CORE IP', 'Pérdida de paquetes intermitente hacia el DC secundario.',
+select pg_temp.caso('INC0099001', 'BANCO THETA', 'CORE IP', 'Pérdida de paquetes intermitente hacia el DC secundario.',
                     'en_curso', 'Crítico', 'Luis Mora', -1, pg_temp.en(-1, '15:10'), pg_temp.en(-1, '20:30'));
-select pg_temp.caso('INC0099002', 'GRUPO INTUR', 'CPE', 'Equipo del cliente sin gestión remota.',
+select pg_temp.caso('INC0099002', 'GRUPO IOTA', 'CPE', 'Equipo del cliente sin gestión remota.',
                     'en_curso', null, 'Luis Mora', -1, pg_temp.en(-1, '16:00'), pg_temp.en(-1, '19:45'));
-select pg_temp.caso('SCTASK0199001', 'UNITEC', 'SOPORTE DIGITAL', 'Ampliación de ancho de banda a 200 Mbps.',
+select pg_temp.caso('SCTASK0199001', 'UNIVERSIDAD KAPPA', 'SOPORTE DIGITAL', 'Ampliación de ancho de banda a 200 Mbps.',
                     'pausado', 'Pendiente cliente', 'Luis Mora', -1, pg_temp.en(-1, '16:40'), pg_temp.en(-1, '18:00'));
 select pg_temp.caso('#SR0399001', 'CLIENTE RESIDENCIAL', 'FRESH', 'Cambio de contraseña de WiFi.',
                     'resuelto', null, 'Luis Mora', -1, pg_temp.en(-1, '17:30'), pg_temp.en(-1, '18:10'));
@@ -266,7 +266,7 @@ from (values
 ) as v(codigo, para, destino, estado, etiqueta, descripcion, rec, texto);
 
 -- Tomás (C) cerró turno de madrugada: lo recibido de Luis a Bruno (A) y su caso propio a Elena (comodín).
-select pg_temp.caso('INC0099003', 'CLARO EMPRESAS', 'TX', 'Microcortes en fibra troncal San Pedro Sula - Puerto Cortés.',
+select pg_temp.caso('INC0099003', 'OPERADOR LAMBDA', 'TX', 'Microcortes en fibra troncal Nodo Norte - Nodo Puerto.',
                     'en_curso', 'Escalar', 'Tomás León', -1, pg_temp.en(-1, '23:20'), pg_temp.en(-1, '04:10'));
 select pg_temp.traspaso('Tomás León', -1, 'enviado', pg_temp.en(-1, '05:50'));
 select pg_temp.traspasar(pg_temp.tr('Tomás León', -1), v.codigo, v.para, 0, 'en_curso', v.etiqueta, v.descripcion,
@@ -284,30 +284,30 @@ select pg_temp.caso(v.codigo, v.cliente, v.area, v.descripcion, v.estado, v.etiq
                     pg_temp.hace(v.asignado), case when v.actividad is not null then pg_temp.hace(v.actividad) end)
 from (values
   -- Turno A
-  ('INC0101001',    'BANCO ATLANTIDA',   'CORE IP',  'Agencia El Progreso sin enlace principal; opera por respaldo LTE.', 'en_curso', 'Crítico',  'Ana Pérez',   '11 hours'::interval, '9 hours'::interval),
-  ('SCTASK0201001', 'DIUNSA',            'PLEX',     'Reprogramar IVR del call center.',                                    'resuelto', null,       'Ana Pérez',   '10 hours', '8 hours'),
+  ('INC0101001',    'BANCO ALFA',   'CORE IP',  'Agencia Centro sin enlace principal; opera por respaldo LTE.', 'en_curso', 'Crítico',  'Ana Pérez',   '11 hours'::interval, '9 hours'::interval),
+  ('SCTASK0201001', 'TIENDAS MU',            'PLEX',     'Reprogramar IVR del call center.',                                    'resuelto', null,       'Ana Pérez',   '10 hours', '8 hours'),
   ('#SR0301001',    'CLIENTE RESIDENCIAL','FRESH',   'Cliente sin TV en 3 decodificadores.',                                'en_curso', null,       'Bruno Díaz',    '10 hours 30 minutes', '9 hours'),
-  ('INC0101003',    'HOSPITAL VIERA',    'CPE',      'Switch del piso 2 con puertos en error.',                             'pausado',  'Pendiente cliente', 'Carla Rivas', '9 hours', '7 hours'),
+  ('INC0101003',    'HOSPITAL NU',    'CPE',      'Switch del piso 2 con puertos en error.',                             'pausado',  'Pendiente cliente', 'Carla Rivas', '9 hours', '7 hours'),
   ('CHG0401001',    'OPERACION INTERNA', null,       null,                                                                   'en_curso', null,       'Carla Rivas',       '8 hours', null),
   -- Comodines
   ('#INC0301002',   'CLIENTE PYME',      'FRESH',    'Caída total de internet en local comercial.',                         'en_curso', 'Crítico',  'Elena Paz','9 hours 30 minutes', '6 hours'),
-  ('INC0101004',    'ENEE',              'CORE CS',  'Llamadas entrantes rechazadas en troncal SIP.',                       'en_curso', 'Escalar',  'Hugo Ríos',     '7 hours', '5 hours'),
-  ('INC0101005',    'ALCALDIA SPS',      'SIO',      'VM del portal ciudadano sin respuesta.',                              'en_curso', 'VM',       'Hugo Ríos',     '6 hours', '2 hours 30 minutes'),
+  ('INC0101004',    'ELECTRICA XI',              'CORE CS',  'Llamadas entrantes rechazadas en troncal SIP.',                       'en_curso', 'Escalar',  'Hugo Ríos',     '7 hours', '5 hours'),
+  ('INC0101005',    'MUNICIPALIDAD OMICRON',      'SIO',      'VM del portal ciudadano sin respuesta.',                              'en_curso', 'VM',       'Hugo Ríos',     '6 hours', '2 hours 30 minutes'),
   -- Turno B (las alertas de coordinación salen de estos si están en su turno)
-  ('INC0101006',    'BAC CREDOMATIC',    'CORE IP',  'ATM sin comunicación en Mall Multiplaza.',                            'en_curso', null,       'Luis Mora',     '4 hours 30 minutes', null),
-  ('SCTASK0201003', 'UNAH',              'SOPORTE DIGITAL', 'Habilitar VLAN para laboratorio.',                             'en_curso', 'Seguimiento', 'Luis Mora',  '1 hour', '20 minutes'),
+  ('INC0101006',    'BANCO THETA',    'CORE IP',  'ATM sin comunicación en centro comercial.',                            'en_curso', null,       'Luis Mora',     '4 hours 30 minutes', null),
+  ('SCTASK0201003', 'UNIVERSIDAD PI',              'SOPORTE DIGITAL', 'Habilitar VLAN para laboratorio.',                             'en_curso', 'Seguimiento', 'Luis Mora',  '1 hour', '20 minutes'),
   ('#SR0301003',    'CLIENTE RESIDENCIAL','FRESH',   'Velocidad menor a la contratada.',                                    'en_curso', null,       'Marta Ruiz',     '3 hours', null),
-  ('INC0101008',    'PRICESMART',        'CPE',      'Firewall con CPU al 100%.',                                           'resuelto', 'Monitoreo','Marta Ruiz',     '2 hours', '40 minutes'),
-  ('INC0101009',    'WALMART',           null,       null,                                                                   'en_curso', null,       'Pedro Lagos',  '2 hours 30 minutes', null),
-  ('SCTASK0201004', 'LACTHOSA',          'REDPRO',   'Revisión de calidad de servicio en enlaces de planta.',               'pausado',  'Monitoreo','Pedro Lagos',  '1 hour 30 minutes', '1 hour')
+  ('INC0101008',    'CLUB RHO',        'CPE',      'Firewall con CPU al 100%.',                                           'resuelto', 'Monitoreo','Marta Ruiz',     '2 hours', '40 minutes'),
+  ('INC0101009',    'SUPERMERCADOS SIGMA',           null,       null,                                                                   'en_curso', null,       'Pedro Lagos',  '2 hours 30 minutes', null),
+  ('SCTASK0201004', 'LACTEOS TAU',          'REDPRO',   'Revisión de calidad de servicio en enlaces de planta.',               'pausado',  'Monitoreo','Pedro Lagos',  '1 hour 30 minutes', '1 hour')
 ) as v(codigo, cliente, area, descripcion, estado, etiqueta, tecnico, asignado, actividad);
 
 -- Cerrados hoy (el tablero los muestra atenuados)
-select pg_temp.caso('INC0101002', 'SEGUROS DEL PAIS', 'CORE PS', 'Usuarios sin datos móviles en APN corporativo. Se reinició la sesión del cliente.',
+select pg_temp.caso('INC0101002', 'SEGUROS UPSILON', 'CORE PS', 'Usuarios sin datos móviles en APN corporativo. Se reinició la sesión del cliente.',
                     'cerrado', null, 'Bruno Díaz', 0, pg_temp.hace('10 hours'), pg_temp.hace('8 hours'));
-select pg_temp.caso('SCTASK0201002', 'GRUPO KARIM', 'PVR', 'Respaldo de configuración de routers de borde.',
+select pg_temp.caso('SCTASK0201002', 'GRUPO PHI', 'PVR', 'Respaldo de configuración de routers de borde.',
                     'cerrado', null, 'Elena Paz', 0, pg_temp.hace('9 hours'), pg_temp.hace('7 hours'));
-select pg_temp.caso('INC0101010', 'COLONIA', 'REGIONAL', 'Corte de fibra en Choluteca restablecido por cuadrilla.',
+select pg_temp.caso('INC0101010', 'CONSTRUCTORA CHI', 'REGIONAL', 'Corte de fibra en zona sur restablecido por cuadrilla.',
                     'cerrado', null, 'Pedro Lagos', 0, pg_temp.hace('3 hours'), pg_temp.hace('1 hour 15 minutes'));
 
 -- Bruno (A) ya cerró su turno de hoy: lo recibido de Tomás y su FRESH a turno B (mismo día).

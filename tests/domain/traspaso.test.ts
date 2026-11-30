@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { combinarBorrador, entradasDelReporte, grupoDeReceptor, gruposDeReceptores, itemInicial, normalizarItem, problemasDelTraspaso, receptoresDelTraspaso } from '../../src/domain/handoverDraft';
 import { repartirCasos, tipoDeCaso, type CasoParaRepartir } from '../../src/domain/handoverBalance';
-import { armarBloques, esPaletaCorreo, fechaEnTexto, PALETAS_CORREO, reporteHtml, reporteTexto, reporteTsv, temaDeCorreo, type FilaDeReporte } from '../../src/domain/handoverReport';
+import { armarBloques, esPaletaCorreo, fechaEnTexto, PALETAS_CORREO, reporteHtml, reporteTabla, reporteTexto, reporteTsv, temaDeCorreo, type FilaDeReporte } from '../../src/domain/handoverReport';
 import type { Incidente, ItemTraspaso, Jornada, ReceptorTraspaso } from '../../src/types/noc';
 
 const HOY = '2026-11-09';
@@ -235,6 +235,18 @@ describe('reporte del traspaso', () => {
     expect(tsv.split('\n')[0]).toBe('TECNICO:\tLuis\tASIGNACION:\tTURNO B\t\t');
     expect(tsv).toContain('INC1\tACME <SA>\tCORE IP\tEn curso\t[VM] Caída & corte · Recordatorio 10/11: VM 10:00\t09/11 14:05');
     expect(reporteTsv([{ destino: luis, filas: [fila('INC5', { descripcion: 'a\tb\nc' })] }])).toContain('\ta b c\t');
+  });
+
+  it('tabla plana: encabezado y una fila por caso con receptor, turno y fecha en columnas', () => {
+    const filas = reporteTabla(bloques()).split('\n');
+    expect(filas[0]).toBe('Receptor\tTurno\tFecha\tIncidente\tEmpresa\tÁrea\tEstado\tEtiqueta\tDescripción\tÚlt. act.\tRecordatorio');
+    expect(filas).toHaveLength(5);
+    expect(filas[1]).toBe('Luis\tTURNO B\t09/11\tINC1\tACME <SA>\tCORE IP\tEn curso\tVM\tCaída & corte\t09/11 14:05\tRecordatorio 10/11: VM 10:00');
+    expect(filas.at(-1)!.startsWith('Casos cerrados\tCERRADOS EN EL TURNO\t\tINC9')).toBe(true);
+    const columnas = filas[0]!.split('\t').length;
+    expect(filas.every((f) => f.split('\t').length === columnas)).toBe(true);
+    expect(reporteTabla(bloques(), { conEtiquetas: false }).split('\n')[0]).not.toContain('Etiqueta');
+    expect(reporteTabla([])).toBe('');
   });
 });
 

@@ -1,5 +1,5 @@
 -- =====================================================================
--- 11 · v2 · Tablero del día (fase 10 · docs/DISENO_V2.md §11.1, §11.2, §11.12)
+-- 11 · v2 · Tablero del día (fase 10 · docs/interno/DISENO_V2.md §11.1, §11.2, §11.12)
 -- Requiere 04–10. Idempotente: se puede ejecutar más de una vez.
 --
 --  D16  El tablero de un día operativo = casos que el DISPATCH asignó ese día (asignación, reasignación o

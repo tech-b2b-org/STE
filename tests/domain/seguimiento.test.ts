@@ -71,12 +71,15 @@ describe('agrupar el seguimiento', () => {
   });
 });
 
-describe('copiar como texto', () => {
-  it('una línea por caso con estado, etiqueta, cliente, descripción y última actualización', () => {
-    const c = caso({ codigo: 'INC1', estado: 'pausado', etiqueta: 'Monitoreo', cliente: 'ACME', descripcion: 'Caída', ultimaActualizacionEn: '2026-11-09T14:05:00' });
-    expect(resumenParaCopiar(c)).toBe('INC1 · Pausado · [Monitoreo] · ACME · Caída · Últ. act.: 09/11 14:05');
-    expect(resumenParaCopiar(caso({ codigo: 'INC2' }))).toBe('INC2 · En curso');
-    expect(resumenDeVarios([c, caso({ codigo: 'INC2' })]).split('\n')).toHaveLength(2);
+describe('copiar para Excel', () => {
+  it('una fila por caso separada por tabuladores, con las celdas vacías en su lugar', () => {
+    const c = caso({ codigo: 'INC1', estado: 'pausado', etiqueta: 'Monitoreo', cliente: 'ACME', area: 'CORE IP', descripcion: 'Caída\tcon\nsalto', ultimaActualizacionEn: '2026-11-09T14:05:00' });
+    expect(resumenParaCopiar(c)).toBe('INC1\tACME\tCORE IP\tPausado\tMonitoreo\tCaída con salto\t09/11 14:05');
+    expect(resumenParaCopiar(caso({ codigo: 'INC2' }))).toBe('INC2\t\t\tEn curso\t\t\t');
+    const varios = resumenDeVarios([c, caso({ codigo: 'INC2' })]).split('\n');
+    expect(varios).toHaveLength(3);
+    expect(varios[0]).toBe('Incidente\tEmpresa\tÁrea\tEstado\tEtiqueta\tDescripción\tÚlt. act.');
+    expect(varios.every((f) => f.split('\t').length === 7)).toBe(true);
   });
 });
 

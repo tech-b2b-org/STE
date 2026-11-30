@@ -29,6 +29,7 @@ export const MIGRACIONES = {
   planificacionConAviso: () => leerSql('18_v2_planificacion_con_aviso.sql'),
   rendimiento: () => sinCron(leerSql('19_v2_rendimiento.sql'), '-- 4. Limpiar el registro'),
   usuarios: () => leerSql('20_v2_usuarios.sql'),
+  bitacoraResumida: () => leerSql('21_v2_bitacora_resumida.sql'),
   demo: () => leerSql('03_datos_demo_dev.sql')
 };
 

@@ -1,5 +1,5 @@
 -- =====================================================================
--- Panel NOC · migración v10 — diseño v2, fase 8: planificación con solicitudes (docs/DISENO_V2.md §10.7)
+-- Panel NOC · migración v10 — diseño v2, fase 8: planificación con solicitudes (docs/interno/DISENO_V2.md §10.7)
 --   Requiere 04–09. Idempotente: se puede ejecutar más de una vez.
 --
 --   D14 · La planificación (tabla `jornadas`, incluido el almuerzo) la edita COORDINACIÓN. Para el dispatch

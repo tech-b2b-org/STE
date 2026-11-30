@@ -1,10 +1,10 @@
 /**
  * Reporte del traspaso (portado de traspasos-noc/services/report.js y sorting.js): un bloque por receptor
  * y tres salidas puras — tabla HTML para Outlook (estilos en línea + bgcolor, lo único que Outlook respeta),
- * texto plano y TSV para Excel. Todo el texto del usuario se escapa: el HTML resultante es seguro.
+ * texto plano, tabla plana (una fila por caso) y TSV para Excel. Todo el texto del usuario se escapa: el HTML resultante es seguro.
  */
 import type { EstadoCaso, TurnoTecnico } from '../types/noc';
-import { colorDeEtiqueta, ETIQUETAS_SUGERIDAS, momentoCorto, type ColorDeEtiqueta } from './followUp';
+import { celdaDeTabla, colorDeEtiqueta, ETIQUETAS_SUGERIDAS, momentoCorto, type ColorDeEtiqueta } from './followUp';
 import { ETIQUETA_ESTADO_CASO } from './handover';
 import { ORDEN_DE_TIPO, tipoDeCaso } from './handoverBalance';
 
@@ -353,7 +353,36 @@ export function reporteTexto(bloques: BloqueDeReporte[], { conEtiquetas = true }
 }
 
 /** Sin tabuladores ni saltos de línea dentro de una celda del TSV. */
-const celdaTsv = (texto: string | null | undefined) => String(texto ?? '').replace(/[\t\r\n]+/g, ' ').trim();
+const celdaTsv = celdaDeTabla;
+
+/**
+ * Tabla plana separada por tabuladores: un encabezado y una fila por caso con su receptor, turno y fecha en
+ * columnas. Se lee como texto y, al pegarla en Excel, cada dato cae en su columna (fácil de filtrar u ordenar).
+ */
+export function reporteTabla(bloques: BloqueDeReporte[], { conEtiquetas = true } = {}): string {
+  if (bloques.every((b) => b.filas.length === 0)) return '';
+  const encabezado = ['Receptor', 'Turno', 'Fecha', 'Incidente', 'Empresa', 'Área', 'Estado'];
+  const filas: string[][] = [[...encabezado, ...(conEtiquetas ? ['Etiqueta'] : []), 'Descripción', 'Últ. act.', 'Recordatorio']];
+  for (const b of bloques) {
+    for (const f of b.filas) {
+      const d = partesDelDetalle(f);
+      filas.push([
+        b.destino?.nombre ?? 'Casos cerrados',
+        asignacionEnTexto(b.destino),
+        b.destino ? fechaCorta(b.destino.fecha) : '',
+        f.codigo,
+        f.empresa ?? '',
+        f.area ?? '',
+        ETIQUETA_ESTADO_CASO[f.estado],
+        ...(conEtiquetas ? [f.etiqueta ?? ''] : []),
+        d.descripcion ?? '',
+        d.actualizacion ?? '',
+        d.recordatorio ?? ''
+      ]);
+    }
+  }
+  return filas.map((f) => f.map(celdaTsv).join('\t')).join('\n');
+}
 
 /** TSV para pegar en Excel: encabezado por técnico y una fila por caso. */
 export function reporteTsv(bloques: BloqueDeReporte[], { conEtiquetas = true } = {}): string {

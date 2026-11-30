@@ -41,6 +41,19 @@ import { PALETAS_CORREO } from '../../domain/handoverReport';
       </button>
     </div>
 
+    <div class="handover-search">
+      <div class="toolbar__search">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input
+          type="search"
+          id="handoverSearch"
+          placeholder="Buscar caso por INC, SCTASK o empresa..."
+          aria-label="Buscar un caso del traspaso por número o empresa"
+          autocomplete="off"
+        />
+      </div>
+      <span id="handoverSearchCount" class="audit-count" role="status" aria-live="polite"></span>
+    </div>
     <div id="handoverFilters"></div>
     <div id="handoverItems" class="handover-items"></div>
 
@@ -74,7 +87,7 @@ import { PALETAS_CORREO } from '../../domain/handoverReport';
         <iframe id="handoverPreview" class="handover-preview__frame" title="Vista previa del correo de traspaso" sandbox=""></iframe>
         <div class="handover-copy">
           <button type="button" class="btn btn-sm" data-copiar="outlook"><i class="fa-regular fa-envelope" aria-hidden="true"></i> Copiar para Outlook</button>
-          <button type="button" class="btn btn-sm" data-copiar="texto"><i class="fa-regular fa-file-lines" aria-hidden="true"></i> Copiar texto</button>
+          <button type="button" class="btn btn-sm" data-copiar="texto" title="Una fila por caso, separada por columnas: se reparte sola al pegar en Excel"><i class="fa-regular fa-file-lines" aria-hidden="true"></i> Copiar texto (columnas)</button>
           <button type="button" class="btn btn-sm" data-copiar="tsv"><i class="fa-solid fa-table" aria-hidden="true"></i> Copiar para Excel</button>
         </div>
       </div>

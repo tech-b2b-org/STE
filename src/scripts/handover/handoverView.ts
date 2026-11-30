@@ -14,7 +14,7 @@ import {
   type ProblemaDelTraspaso
 } from '../../domain/handoverDraft';
 import { repartirCasos, type ModoDeReparto } from '../../domain/handoverBalance';
-import { armarBloques, esPaletaCorreo, reporteHtml, reporteTexto, reporteTsv, temaDeCorreo, type OrdenDeReporte } from '../../domain/handoverReport';
+import { armarBloques, esPaletaCorreo, reporteHtml, reporteTabla, reporteTexto, reporteTsv, temaDeCorreo, type OrdenDeReporte } from '../../domain/handoverReport';
 import { guardarPaletaDelCorreo, leerPaletaDelCorreo } from './paletaDelCorreo';
 import { momentoCorto } from '../../domain/followUp';
 import { debeTraspasarse } from '../../domain/handover';
@@ -24,7 +24,7 @@ import { listarJornadas } from '../../services/jornadasRepo';
 import { obtenerTraspasoDelDia } from '../../services/traspasosRepo';
 import { appStore } from '../../state/appStore';
 import type { EstadoCaso, Incidente, ItemTraspaso, Jornada, ReceptorTraspaso, Traspaso } from '../../types/noc';
-import { cerrarTurno, copiarReporte, guardarBorrador, type FormatoDeCopia } from '../actions/handoverActions';
+import { cerrarTurno, copiarReporte, guardarBorrador, type FormatoDeCopia, type SalidasDelReporte } from '../actions/handoverActions';
 import { byId, clonarPlantilla, crearElemento, ref } from '../dom';
 import { formatearFechaHora, formatearFechaLarga } from '../ui/format';
 import { mostrarAviso } from '../ui/toast';
@@ -36,6 +36,7 @@ import { colorearLista, pintarArea } from '../ui/colorDeCaso';
 import { mejorarListaConBusqueda } from '../ui/listaConBusqueda';
 import { guardarSeguimiento } from '../actions/followUpActions';
 import { filtrarCasos } from '../../domain/caseFilters';
+import { casoCoincideConTexto } from '../../domain/search';
 import { crearBarraDeFiltros, type BarraDeFiltros } from '../features/caseFilters';
 
 const ESPERA_GUARDADO_MS = 700;
@@ -60,7 +61,7 @@ const deshacer: ItemTraspaso[][] = [];
 let temporizadorGuardado: number | undefined;
 let guardando: Promise<void> = Promise.resolve();
 let renderPendiente = false;
-let salidas = { html: '', texto: '', tsv: '' };
+let salidas: SalidasDelReporte = { html: '', texto: '', tabla: '', tsv: '' };
 
 const vista = () => byId('handoverView');
 
@@ -325,7 +326,7 @@ function pintarResumen(): void {
   const destinos = new Map(lista.map((r) => [r.tecnicoId, r]));
   const bloques = armarBloques(entradasDelReporte(items.map(normalizarItem), casos, destinos), orden);
   const tema = temaDeCorreo(leerPaletaDelCorreo());
-  salidas = { html: reporteHtml(bloques, { conEtiquetas, tema }), texto: reporteTexto(bloques, { conEtiquetas }), tsv: reporteTsv(bloques, { conEtiquetas }) };
+  salidas = { html: reporteHtml(bloques, { conEtiquetas, tema }), texto: reporteTexto(bloques, { conEtiquetas }), tabla: reporteTabla(bloques, { conEtiquetas }), tsv: reporteTsv(bloques, { conEtiquetas }) };
   byId<HTMLIFrameElement>('handoverPreview').srcdoc =
     salidas.html || '<p style="font-family:sans-serif;color:#5c6b7e">Elige a quién entregar cada caso para ver el reporte.</p>';
 }
@@ -360,11 +361,24 @@ export function renderizarTraspaso(): void {
     return caso ? [{ item: i, caso, codigo: caso.codigo, area: caso.area, estado: i.estado, tecnicoId: i.paraTecnicoId }] : [];
   });
   barraTraspaso?.actualizar(filtrables);
-  const visibles = barraTraspaso ? filtrarCasos(filtrables, barraTraspaso.filtros()) : filtrables;
+  const filtrados = barraTraspaso ? filtrarCasos(filtrables, barraTraspaso.filtros()) : filtrables;
+  const texto = byId<HTMLInputElement>('handoverSearch').value;
+  const visibles = texto.trim() ? filtrados.filter((v) => casoCoincideConTexto({ ...v.caso, etiqueta: v.item.etiqueta }, texto)) : filtrados;
+  byId('handoverSearchCount').textContent = texto.trim()
+    ? visibles.length === 0
+      ? 'Sin coincidencias'
+      : `${visibles.length} ${visibles.length === 1 ? 'caso' : 'casos'}`
+    : '';
   byId('handoverItems').replaceChildren(
     ...(visibles.length > 0 || filtrables.length === 0
       ? visibles.map((v) => crearItem(v.item, v.caso, lista, problemas))
-      : [crearElemento('p', 'empty-incidents', 'Ningún caso del traspaso coincide con los filtros.')])
+      : [
+          crearElemento(
+            'p',
+            'empty-incidents',
+            texto.trim() ? `Ningún caso del traspaso coincide con «${texto.trim()}».` : 'Ningún caso del traspaso coincide con los filtros.'
+          )
+        ])
   );
   pintarResumen();
 }
@@ -467,6 +481,16 @@ export function iniciarTraspaso(miTecnicoId: string): void {
     todosLosTecnicos: 'Todos los receptores',
     tecnicos: () => receptores().map((r) => ({ id: r.tecnicoId, nombre: r.nombre })),
     alCambiar: () => renderizarTraspaso()
+  });
+
+  // Buscador de un caso concreto (INC o empresa): solo oculta ítems, como los filtros. Esc lo vacía.
+  const buscador = byId<HTMLInputElement>('handoverSearch');
+  buscador.addEventListener('input', () => renderizarTraspaso());
+  buscador.addEventListener('keydown', (evento) => {
+    if (evento.key !== 'Escape' || !buscador.value) return;
+    evento.preventDefault();
+    buscador.value = '';
+    renderizarTraspaso();
   });
 
   // Texto: se guarda en el modelo al escribir, sin redibujar la lista.

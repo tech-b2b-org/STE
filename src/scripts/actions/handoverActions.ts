@@ -46,13 +46,21 @@ export async function cerrarTurno(
 
 export type FormatoDeCopia = 'outlook' | 'texto' | 'tsv';
 
+/** `texto` es el respaldo en texto plano del HTML; el botón "texto" copia `tabla` (columnas para Excel). */
+export interface SalidasDelReporte {
+  html: string;
+  texto: string;
+  tabla: string;
+  tsv: string;
+}
+
 const NOMBRE_DEL_FORMATO: Record<FormatoDeCopia, string> = {
   outlook: 'Reporte para Outlook',
-  texto: 'Reporte en texto',
+  texto: 'Reporte en texto (columnas)',
   tsv: 'Reporte para Excel'
 };
 
-export async function copiarReporte(formato: FormatoDeCopia, salidas: { html: string; texto: string; tsv: string }): Promise<void> {
+export async function copiarReporte(formato: FormatoDeCopia, salidas: SalidasDelReporte): Promise<void> {
   if (!salidas.texto.trim()) {
     mostrarAviso('Todavía no hay casos con receptor para el reporte.');
     return;
@@ -60,7 +68,7 @@ export async function copiarReporte(formato: FormatoDeCopia, salidas: { html: st
   const copiado =
     formato === 'outlook'
       ? await copiarHtmlAlPortapapeles(salidas.html, salidas.texto)
-      : await copiarAlPortapapeles(formato === 'tsv' ? salidas.tsv : salidas.texto);
+      : await copiarAlPortapapeles(formato === 'tsv' ? salidas.tsv : salidas.tabla);
   if (copiado) {
     reproducirSonido('copiar');
     mostrarAviso(`${NOMBRE_DEL_FORMATO[formato]} copiado al portapapeles.`, 'exito');

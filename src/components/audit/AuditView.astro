@@ -4,8 +4,12 @@
 <section class="panel-card">
   <header class="panel-card__head panel-card__head--row">
     <div>
-      <h2>Bitácora de cambios</h2>
-      <p>Quién modificó el tablero y cuándo. Se registra sola y no se puede editar ni borrar.</p>
+      <h2>Bitácora del día</h2>
+      <p>
+        Solo los movimientos clave del día operativo (06:00 a 06:00): cancelaciones, correcciones de código, traspasos
+        enviados, entregas por supervisión, cambios de planificación y de usuarios. Las asignaciones y lo que hace el
+        técnico ya quedan en cada caso. Se registra sola y no se puede editar ni borrar.
+      </p>
     </div>
     <button type="button" id="btnAuditRefresh" class="btn">
       <i class="fa-solid fa-rotate"></i>
@@ -14,6 +18,19 @@
   </header>
 
   <div class="audit-toolbar">
+    <div class="audit-day" role="group" aria-label="Día de la bitácora">
+      <button type="button" class="btn btn-sm" id="btnAuditPrev" title="Día anterior" aria-label="Día anterior">
+        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+      </button>
+      <label class="handover-inline">
+        Día operativo
+        <input type="date" id="auditDate" />
+      </label>
+      <button type="button" class="btn btn-sm" id="btnAuditNext" title="Día siguiente" aria-label="Día siguiente">
+        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="btn btn-sm" id="btnAuditToday">Hoy</button>
+    </div>
     <input
       type="search"
       id="auditFilter"
@@ -21,8 +38,10 @@
       aria-label="Filtrar la bitácora"
       autocomplete="off"
     />
-    <span class="audit-count" id="auditCount"></span>
+    <span class="audit-count" id="auditCount" role="status" aria-live="polite"></span>
   </div>
+
+  <ul id="auditSummary" class="audit-summary" aria-label="Resumen del día"></ul>
 
   <div id="auditTable"></div>
 </section>

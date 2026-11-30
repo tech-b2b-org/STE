@@ -1,3 +1,4 @@
+import { ACCIONES_FUERA_DE_BITACORA, rangoDelDiaOperativo } from '../domain/audit';
 import type { EntradaBitacora } from '../types/noc';
 import { exito, type Resultado } from '../types/result';
 import { errorDeBaseDeDatos } from './dbErrors';
@@ -23,10 +24,18 @@ const aEntrada = (fila: FilaBitacora): EntradaBitacora => ({
   detalle: fila.detalle
 });
 
-export async function listarBitacora(limite = 300): Promise<Resultado<EntradaBitacora[]>> {
+/**
+ * Movimientos relevantes de un día operativo (06:00 → 06:00), del más reciente al más antiguo. Deja fuera lo que ya
+ * cuenta el propio caso (`ACCIONES_FUERA_DE_BITACORA`), también en los registros anteriores a la migración 21.
+ */
+export async function listarBitacoraDelDia(fecha: string, limite = 500): Promise<Resultado<EntradaBitacora[]>> {
+  const { desde, hasta } = rangoDelDiaOperativo(fecha);
   const { data, error } = await supabase
     .from('bitacora')
     .select('*')
+    .gte('created_at', desde)
+    .lt('created_at', hasta)
+    .not('accion', 'in', `(${ACCIONES_FUERA_DE_BITACORA.join(',')})`)
     .order('created_at', { ascending: false })
     .limit(limite);
   if (error) return errorDeBaseDeDatos(error, 'No se pudo cargar la bitácora');

@@ -3,7 +3,7 @@
  * listo para volver a copiar. Solo lectura.
  */
 import { entradasDelReporte } from '../../domain/handoverDraft';
-import { armarBloques, fechaCorta, reporteHtml, reporteTexto, reporteTsv, temaDeCorreo, type DestinoDeBloque } from '../../domain/handoverReport';
+import { armarBloques, fechaCorta, reporteHtml, reporteTabla, reporteTexto, reporteTsv, temaDeCorreo, type DestinoDeBloque } from '../../domain/handoverReport';
 import { leerPaletaDelCorreo } from './paletaDelCorreo';
 import { ETIQUETA_ESTADO_CASO } from '../../domain/handover';
 import { nombreDeTurno } from '../../domain/shifts';
@@ -12,7 +12,7 @@ import { listarJornadas } from '../../services/jornadasRepo';
 import { listarEnviados, listarRecibidos } from '../../services/traspasosRepo';
 import { appStore } from '../../state/appStore';
 import type { ItemTraspasoEnviado, TraspasoEnviado } from '../../types/noc';
-import { copiarReporte, type FormatoDeCopia } from '../actions/handoverActions';
+import { copiarReporte, type FormatoDeCopia, type SalidasDelReporte } from '../actions/handoverActions';
 import { byId } from '../dom';
 import { formatearFechaHora } from '../ui/format';
 import { crearTabla } from '../ui/table';
@@ -21,7 +21,7 @@ import { momentoCorto } from '../../domain/followUp';
 
 let tecnicoId = '';
 let consulta = 0;
-let salidas = { html: '', texto: '', tsv: '' };
+let salidas: SalidasDelReporte = { html: '', texto: '', tabla: '', tsv: '' };
 
 const nombreDe = (id: string | null) => (id ? (appStore.get().catalogo.find((t) => t.id === id)?.nombre ?? 'Técnico') : '');
 
@@ -101,7 +101,7 @@ function pintarEnviados(traspasos: TraspasoEnviado[], destinoDe: (id: string, fe
   }
   const casos = items.map((i) => ({ id: i.casoId, codigo: i.codigo, cliente: i.cliente, area: i.area, nota: i.nota }));
   const bloques = armarBloques(entradasDelReporte(items, casos, destinos));
-  salidas = { html: reporteHtml(bloques, { tema: temaDeCorreo(leerPaletaDelCorreo()) }), texto: reporteTexto(bloques), tsv: reporteTsv(bloques) };
+  salidas = { html: reporteHtml(bloques, { tema: temaDeCorreo(leerPaletaDelCorreo()) }), texto: reporteTexto(bloques), tabla: reporteTabla(bloques), tsv: reporteTsv(bloques) };
   byId('myHandoversCopy').classList.toggle('hidden', items.length === 0);
 }
 

@@ -1,5 +1,5 @@
 -- =====================================================================
--- 12 · v2 · Seguimiento: descripción y última actualización (fase 12 · docs/DISENO_V2.md §11.3–11.5)
+-- 12 · v2 · Seguimiento: descripción y última actualización (fase 12 · docs/interno/DISENO_V2.md §11.3–11.5)
 -- Requiere 04–11. Idempotente: se puede ejecutar más de una vez.
 --
 --  D19  "Última actualización" es una FECHA: la marca cualquier edición del técnico en su caso (área, empresa,

@@ -1,5 +1,5 @@
 -- =====================================================================
--- Panel NOC · migración v9 — diseño v2, fase 7: asignar a la ronda (docs/DISENO_V2.md §10.2, D10)
+-- Panel NOC · migración v9 — diseño v2, fase 7: asignar a la ronda (docs/interno/DISENO_V2.md §10.2, D10)
 --   Requiere 04–08. Idempotente: se puede ejecutar más de una vez.
 --
 --   El dispatch crea un caso y la base lo asigna al SIGUIENTE técnico de la ronda:
